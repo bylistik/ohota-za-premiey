@@ -87,24 +87,31 @@ function drawAbilityEffect(){
  const x=player.x,y=player.y,t=frame;
  ctx.save();ctx.translate(x,y);
  if(hero==='rita'){
-  const pulse=1+Math.sin(t*.32)*.08;
-  ctx.globalAlpha=.72;ctx.strokeStyle='#ffe66d';ctx.lineWidth=3;ctx.shadowColor='#ffcf42';ctx.shadowBlur=22;
-  ctx.beginPath();ctx.ellipse(0,0,43*pulse,35*pulse,0,0,Math.PI*2);ctx.stroke();
-  ctx.strokeStyle='#65eaff';ctx.lineWidth=2;ctx.beginPath();
-  for(let i=0;i<4;i++){const a=t*.13+i*Math.PI/2;ctx.moveTo(Math.cos(a)*49,Math.sin(a)*39);ctx.lineTo(Math.cos(a+.22)*58,Math.sin(a+.22)*48);ctx.lineTo(Math.cos(a+.42)*49,Math.sin(a+.42)*39)}ctx.stroke();
-  ctx.fillStyle='#fff3a0';for(let i=0;i<8;i++){const a=t*.09+i*Math.PI/4;ctx.beginPath();ctx.arc(Math.cos(a)*54,Math.sin(a)*43,2.4,0,Math.PI*2);ctx.fill()}
+  // Lightning streaks and sparks only — no enclosing rings or oval outlines.
+  ctx.globalAlpha=.9;ctx.strokeStyle='#ffe66d';ctx.lineWidth=3;ctx.shadowColor='#ffcf42';ctx.shadowBlur=18;
+  for(let i=0;i<5;i++){const a=t*.11+i*Math.PI*2/5;const r=39+Math.sin(t*.2+i)*5;
+   ctx.beginPath();ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);
+   ctx.lineTo(Math.cos(a+.12)*(r+9),Math.sin(a+.12)*(r+9));
+   ctx.lineTo(Math.cos(a+.03)*(r+17),Math.sin(a+.03)*(r+17));ctx.stroke();
+  }
+  ctx.fillStyle='#fff3a0';for(let i=0;i<9;i++){const a=t*.08+i*Math.PI*2/9;const r=43+Math.sin(t*.16+i)*8;ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,2+Math.sin(t*.2+i),0,Math.PI*2);ctx.fill()}
  }else if(hero==='alena'){
-  const pulse=1+Math.sin(t*.18)*.035;
-  ctx.globalAlpha=.62;ctx.shadowColor='#65eaff';ctx.shadowBlur=25;ctx.fillStyle='rgba(75,205,255,.13)';ctx.strokeStyle='#8ff3ff';ctx.lineWidth=3;
-  ctx.beginPath();ctx.ellipse(0,0,43*pulse,54*pulse,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-  ctx.globalAlpha=.85;ctx.strokeStyle='#d5fbff';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,36*pulse,47*pulse,0,0,Math.PI*2);ctx.stroke();
-  for(let i=0;i<6;i++){const a=t*.045+i*Math.PI/3;ctx.fillStyle='#d8fbff';ctx.beginPath();ctx.arc(Math.cos(a)*43,Math.sin(a)*53,2.5,0,Math.PI*2);ctx.fill()}
+  // Separate floating shield facets, not a bubble or oval around the hero.
+  ctx.globalAlpha=.9;ctx.shadowColor='#65eaff';ctx.shadowBlur=17;ctx.strokeStyle='#8ff3ff';ctx.fillStyle='rgba(75,205,255,.2)';ctx.lineWidth=2.5;
+  for(let i=0;i<6;i++){const a=t*.035+i*Math.PI/3;const px=Math.cos(a)*48,py=Math.sin(a)*49;
+   ctx.save();ctx.translate(px,py);ctx.rotate(a);
+   ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(8,-3);ctx.lineTo(6,7);ctx.lineTo(0,11);ctx.lineTo(-6,7);ctx.lineTo(-8,-3);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore();
+  }
+  ctx.globalAlpha=.8;ctx.fillStyle='#e6fcff';for(let i=0;i<5;i++){const a=-t*.06+i*Math.PI*2/5;ctx.beginPath();ctx.arc(Math.cos(a)*58,Math.sin(a)*56,2.2,0,Math.PI*2);ctx.fill()}
  }else{
-  ctx.globalAlpha=.7;ctx.strokeStyle='#ff5bd6';ctx.shadowColor='#bd65ff';ctx.shadowBlur=20;ctx.lineWidth=2.5;
-  for(let ring=0;ring<2;ring++){ctx.beginPath();ctx.ellipse(0,0,53+ring*9,42+ring*8,t*.025+ring*.5,0,Math.PI*2);ctx.stroke()}
+  // Magnetic attraction sparks and short curved dashes, with open space around the character.
+  ctx.globalAlpha=.85;ctx.strokeStyle='#ff5bd6';ctx.shadowColor='#bd65ff';ctx.shadowBlur=18;ctx.lineWidth=3;
+  for(let i=0;i<5;i++){const a=t*.07+i*Math.PI*2/5;const r=51+Math.sin(t*.14+i)*6;
+   ctx.beginPath();ctx.arc(Math.cos(a)*r,Math.sin(a)*r,7,a-.9,a+.9);ctx.stroke();
+  }
   ctx.strokeStyle='#8beaff';ctx.lineWidth=2;
-  for(let i=0;i<5;i++){const a=t*.07+i*Math.PI*2/5;ctx.beginPath();ctx.arc(Math.cos(a)*57,Math.sin(a)*46,5,0,Math.PI*2);ctx.stroke()}
-  ctx.fillStyle='#fff';ctx.font='bold 11px Rubik';ctx.textAlign='center';ctx.fillText('✦',0,-57-Math.sin(t*.1)*3);
+  for(let i=0;i<7;i++){const a=-t*.08+i*Math.PI*2/7;const r=58+Math.sin(t*.12+i)*5;ctx.beginPath();ctx.moveTo(Math.cos(a)*r,Math.sin(a)*r);ctx.lineTo(Math.cos(a)* (r+7),Math.sin(a)*(r+7));ctx.stroke()}
+  ctx.fillStyle='#fff';ctx.font='bold 11px Rubik';ctx.textAlign='center';ctx.fillText('✦',Math.cos(t*.08)*58,Math.sin(t*.08)*50-5);
  }
  ctx.restore();
 }
