@@ -6,3 +6,8 @@
 .hero-mini img,.portrait img{image-rendering:auto;object-fit:contain}
 /* Ensure menu controls remain interactive above the canvas on touch devices. */
 .screen{pointer-events:auto;touch-action:manipulation}.dialog,.dialog button{pointer-events:auto;touch-action:manipulation}.screen button{position:relative;z-index:6;pointer-events:auto;cursor:pointer}
+
+/* Mobile game controls: prevent double-tap zoom and keep the jump target responsive. */
+.game-frame,.game-frame canvas,.jump-btn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.jump-btn{display:none;position:absolute;z-index:4;right:16px;bottom:42px;width:66px;height:66px;border:3px solid #fff2a8;border-radius:50%;background:linear-gradient(145deg,#ffb52e,#ed397b);color:#fff;font:30px 'Russo One';box-shadow:0 4px 0 #8e3c36,0 0 18px #ffb34e88;text-shadow:1px 2px #8c2853;touch-action:none;pointer-events:auto}
+@media(max-width:700px){.jump-btn{display:grid;place-items:center}.bottom-hint{right:90px}}
