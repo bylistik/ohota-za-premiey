@@ -1,26 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="560" viewBox="0 0 120 560">
+<svg xmlns="http://www.w3.org/2000/svg" width="140" height="560" viewBox="0 0 140 560">
 <defs>
- <linearGradient id="steel" x2="1" y2="0"><stop stop-color="#032765"/><stop offset=".12" stop-color="#0870d1"/><stop offset=".28" stop-color="#79e2ff"/><stop offset=".43" stop-color="#1687e8"/><stop offset=".68" stop-color="#0860c5"/><stop offset=".9" stop-color="#03418f"/><stop offset="1" stop-color="#021d59"/></linearGradient>
- <linearGradient id="flange" x2="1" y2="0"><stop stop-color="#06306f"/><stop offset=".18" stop-color="#3e9ee9"/><stop offset=".42" stop-color="#c1f3ff"/><stop offset=".6" stop-color="#2d8be0"/><stop offset="1" stop-color="#042660"/></linearGradient>
- <linearGradient id="inner" x2="0" y2="1"><stop stop-color="#041a48"/><stop offset="1" stop-color="#0a4b91"/></linearGradient>
+ <linearGradient id="steel" x1="0" x2="1"><stop stop-color="#05245f"/><stop offset=".13" stop-color="#0861bf"/><stop offset=".28" stop-color="#53c5ff"/><stop offset=".42" stop-color="#0a66c9"/><stop offset=".7" stop-color="#06469e"/><stop offset=".9" stop-color="#03265e"/><stop offset="1" stop-color="#01183e"/></linearGradient>
+ <linearGradient id="rim" x1="0" x2="1"><stop stop-color="#06245a"/><stop offset=".2" stop-color="#3f9ce8"/><stop offset=".43" stop-color="#d5f7ff"/><stop offset=".58" stop-color="#318bd5"/><stop offset="1" stop-color="#031e54"/></linearGradient>
+ <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#e4f7ff"/><stop offset="1" stop-color="#9bcdf1"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter>
 </defs>
-<!-- tube body -->
-<path d="M17 37H103V560H17Z" fill="url(#steel)" stroke="#041b4b" stroke-width="5"/>
-<path d="M29 40v520" stroke="#baf4ff" stroke-width="5" opacity=".65"/><path d="M40 40v520" stroke="#e1fbff" stroke-width="2" opacity=".45"/><path d="M91 40v520" stroke="#031e55" stroke-width="7" opacity=".65"/>
-<path d="M17 90H103M17 205H103M17 320H103M17 435H103" stroke="#06377e" stroke-width="4" opacity=".7"/>
-<!-- central water emblem -->
-<path d="M60 242C48 259 43 269 43 281a17 17 0 0 0 34 0c0-12-5-22-17-39z" fill="#b5f2ff" opacity=".95"/>
-<path d="M48 282q12 11 24 0" fill="none" stroke="#0870cf" stroke-width="4"/>
-<!-- snow cap -->
-<path d="M7 45Q14 24 31 30Q46 12 62 28Q79 15 94 31Q110 24 114 47L114 61H7Z" fill="#f8fdff" stroke="#9bdcff" stroke-width="3"/>
-<path d="M11 46Q31 39 47 44T82 41T111 46" fill="none" stroke="#d1f4ff" stroke-width="5"/>
-<!-- reinforced flange -->
-<rect x="7" y="58" width="106" height="35" rx="8" fill="url(#flange)" stroke="#031c50" stroke-width="5"/>
-<rect x="11" y="61" width="98" height="6" rx="3" fill="#e6fbff" opacity=".8"/>
-<rect x="11" y="84" width="98" height="5" fill="#05255f"/>
-<g fill="#071d4c" stroke="#75cfff" stroke-width="2"><circle cx="20" cy="76" r="4"/><circle cx="42" cy="76" r="4"/><circle cx="60" cy="76" r="4"/><circle cx="82" cy="76" r="4"/><circle cx="100" cy="76" r="4"/></g>
-<!-- lower seam and bolts -->
-<rect x="15" y="532" width="90" height="16" rx="4" fill="url(#flange)" stroke="#041b4b" stroke-width="4"/>
-<g fill="#09285e" stroke="#7edaff" stroke-width="2"><circle cx="25" cy="540" r="3"/><circle cx="47" cy="540" r="3"/><circle cx="72" cy="540" r="3"/><circle cx="95" cy="540" r="3"/></g>
-<path d="M17 556h86" stroke="#c1efff" stroke-width="4" opacity=".7"/>
+<rect x="19" y="28" width="102" height="520" rx="8" fill="#00183f" opacity=".55"/>
+<rect x="24" y="26" width="92" height="520" rx="7" fill="url(#steel)" stroke="#031b4a" stroke-width="5"/>
+<path d="M37 33V540" stroke="#b6f2ff" stroke-width="5" opacity=".55"/><path d="M48 33V540" stroke="#e4fbff" stroke-width="2" opacity=".38"/><path d="M105 34V540" stroke="#001b4d" stroke-width="8" opacity=".55"/>
+<path d="M29 180H111M29 365H111" stroke="#052c70" stroke-width="4" opacity=".7"/>
+<path d="M70 226C54 249 49 261 49 276a21 21 0 0 0 42 0c0-15-6-27-21-50Z" fill="#c4f4ff" opacity=".88"/><path d="M55 278q15 14 30 0" fill="none" stroke="#0874d0" stroke-width="4"/>
+<path d="M10 51Q16 31 34 35Q49 12 70 31Q92 12 106 35Q125 28 130 52L130 66H10Z" fill="url(#snow)" stroke="#a8dfff" stroke-width="3"/>
+<rect x="7" y="53" width="126" height="42" rx="9" fill="url(#rim)" stroke="#031a4b" stroke-width="5"/><path d="M12 60H128" stroke="#f3fdff" stroke-width="5" opacity=".8"/><path d="M13 87H127" stroke="#03275e" stroke-width="5"/>
+<g fill="#09265d" stroke="#a6e7ff" stroke-width="2"><circle cx="21" cy="75" r="5"/><circle cx="46" cy="75" r="5"/><circle cx="70" cy="75" r="5"/><circle cx="94" cy="75" r="5"/><circle cx="119" cy="75" r="5"/></g>
+<rect x="14" y="448" width="112" height="23" rx="6" fill="url(#rim)" stroke="#03225b" stroke-width="4"/><g fill="#09265d" stroke="#8edcff" stroke-width="2"><circle cx="28" cy="459" r="4"/><circle cx="55" cy="459" r="4"/><circle cx="85" cy="459" r="4"/><circle cx="112" cy="459" r="4"/></g>
+<path d="M10 508Q22 491 39 500Q55 483 70 500Q89 483 105 500Q121 491 130 510V528H10Z" fill="url(#snow)" stroke="#9bd7fb" stroke-width="3"/>
+<rect x="7" y="514" width="126" height="36" rx="8" fill="url(#rim)" stroke="#031a4b" stroke-width="5"/><path d="M12 520H128" stroke="#effcff" stroke-width="4" opacity=".8"/>
+<g fill="#09265d" stroke="#9ce4ff" stroke-width="2"><circle cx="22" cy="534" r="4"/><circle cx="47" cy="534" r="4"/><circle cx="70" cy="534" r="4"/><circle cx="94" cy="534" r="4"/><circle cx="118" cy="534" r="4"/></g>
+<path d="M28 52q-10 12-4 25m94-24q9 11 2 23m-92 432q-8 12-3 23m93-23q9 11 2 24" stroke="#fff" stroke-width="5" opacity=".8" fill="none"/>
 </svg>
