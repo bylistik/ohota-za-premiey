@@ -5,6 +5,7 @@ try{best=Number(localStorage.getItem('premia-best')||0)}catch(e){}$('best').inne
 const rand=(a,b)=>a+Math.random()*(b-a);
 const characterSprites={rita:new Image(),alena:new Image()};
 const winterBackground=new Image();winterBackground.src='assets/winter-bg.svg';
+const pipeSprite=new Image();pipeSprite.src='assets/pipe.svg';
 characterSprites.rita.src='assets/rita.svg';characterSprites.alena.src='assets/alena.svg';
 const stars=Array.from({length:95},()=>({x:rand(0,W),y:rand(0,H),r:rand(1,2.4),v:rand(.3,1.3)}));
 const skyline=Array.from({length:15},(_,i)=>({h:58+(i*31%65),w:28+(i*7%12)}));
@@ -38,32 +39,30 @@ function background(){
  ctx.fillStyle='#d9f5ff';ctx.fillRect(0,H-8,W,8);ctx.fillStyle='#fff';ctx.fillRect(0,H-8,W,2);
 }
 function drawPipe(p,top){
- const x=p.x,y=top?0:p.top+p.gap,h=top?p.top:H-y,w=73,capY=top?y+h-27:y;
- if(h<=0)return;
- ctx.save();
- // steel pipe body with dimensional blue enamel
- let metal=ctx.createLinearGradient(x,0,x+w,0);metal.addColorStop(0,'#06377f');metal.addColorStop(.13,'#1472d4');metal.addColorStop(.34,'#53b9f4');metal.addColorStop(.48,'#1680dc');metal.addColorStop(.78,'#0751a9');metal.addColorStop(1,'#052b70');
- ctx.fillStyle=metal;ctx.fillRect(x,y,w,h);
- ctx.fillStyle='#a5e5ff';ctx.globalAlpha=.7;ctx.fillRect(x+10,y,5,h);ctx.fillRect(x+21,y,2,h);ctx.globalAlpha=1;
- ctx.fillStyle='#05275f';ctx.fillRect(x+w-9,y,7,h);
- // reinforced coupling bands and bolts
- for(let yy=y+75;yy<y+h-34;yy+=104){
-  ctx.fillStyle='#0a3475';ctx.fillRect(x-3,yy,w+6,11);
-  ctx.fillStyle='#65caff';ctx.fillRect(x-3,yy,w+6,3);
-  ctx.fillStyle='#08275a';for(let bx=x+7;bx<x+w-4;bx+=14){ctx.beginPath();ctx.arc(bx,yy+6,2.1,0,7);ctx.fill()}
+ const x=p.x-10,visualW=93;
+ if(pipeSprite.complete&&pipeSprite.naturalWidth){
+  ctx.save();
+  ctx.imageSmoothingEnabled=true;
+  if(top){
+   // Flip the same detailed pipe so its snowy flange faces the gap.
+   ctx.translate(0,p.top);
+   ctx.scale(1,-1);
+   ctx.drawImage(pipeSprite,x,0,visualW,Math.max(1,p.top));
+  }else{
+   const y=p.top+p.gap;
+   ctx.drawImage(pipeSprite,x,y,visualW,Math.max(1,H-y));
+  }
+  ctx.restore();
+  return;
  }
- // thick flanged pipe mouth
- let flange=ctx.createLinearGradient(x-10,0,x+w+10,0);flange.addColorStop(0,'#06316f');flange.addColorStop(.18,'#3b9be3');flange.addColorStop(.5,'#b4eaff');flange.addColorStop(.8,'#2584d3');flange.addColorStop(1,'#05285f');
- ctx.fillStyle=flange;ctx.fillRect(x-10,capY,w+20,27);ctx.fillStyle='#dff7ff';ctx.fillRect(x-10,capY,w+20,5);ctx.fillStyle='#07316e';ctx.fillRect(x-10,capY+23,w+20,5);
- // snow resting on exposed rim
- ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x-11,capY+1);ctx.quadraticCurveTo(x+7,capY-9,x+22,capY-4);ctx.quadraticCurveTo(x+43,capY-12,x+61,capY-3);ctx.lineTo(x+w+11,capY+2);ctx.lineTo(x+w+11,capY+7);ctx.lineTo(x-11,capY+7);ctx.fill();
- ctx.fillStyle='#b9e8ff';ctx.fillRect(x-8,capY+6,w+16,3);
- // water-drop emblem
- const logoY=top?Math.min(y+h-56,capY-48):Math.max(y+36,capY+37);
- ctx.fillStyle='#b8f1ff';ctx.beginPath();ctx.moveTo(x+36,logoY-17);ctx.bezierCurveTo(x+27,logoY-4,x+23,logoY+2,x+23,logoY+8);ctx.arc(x+36,logoY+8,13,Math.PI,0);ctx.bezierCurveTo(x+49,logoY+2,x+45,logoY-4,x+36,logoY-17);ctx.fill();
- ctx.strokeStyle='#0871c9';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+25,logoY+7);ctx.quadraticCurveTo(x+36,logoY+15,x+47,logoY+7);ctx.stroke();
- ctx.strokeStyle='#06275d';ctx.lineWidth=3;ctx.strokeRect(x,y,w,h);
- ctx.restore();
+ // Lightweight fallback while the SVG asset loads.
+ const y=top?0:p.top+p.gap,h=top?p.top:H-y,w=73,capY=top?y+h-27:y;
+ const metal=ctx.createLinearGradient(x,0,x+w,0);metal.addColorStop(0,'#06377f');metal.addColorStop(.2,'#1472d4');metal.addColorStop(.42,'#53b9f4');metal.addColorStop(.7,'#0751a9');metal.addColorStop(1,'#052b70');
+ ctx.fillStyle=metal;ctx.fillRect(x+10,y,w,h);
+ ctx.fillStyle='#a5e5ff';ctx.fillRect(x+19,y,4,h);
+ ctx.fillStyle='#0a3475';ctx.fillRect(x+7,capY,w+6,25);
+ ctx.fillStyle='#e7f8ff';ctx.fillRect(x+7,capY,w+6,5);
+ ctx.fillStyle='#09275e';ctx.strokeStyle='#06275d';ctx.lineWidth=3;ctx.strokeRect(x+10,y,w,h);
 }
 function drawHero(){
  const p=player,sprite=characterSprites[hero];ctx.save();ctx.translate(Math.round(p.x),Math.round(p.y));ctx.rotate(p.rot*.72);
