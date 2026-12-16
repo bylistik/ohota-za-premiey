@@ -71,3 +71,5 @@
 .hero b{font-size:13px;margin-top:3px}
 .hero small{font-size:8px;line-height:1.2}
 @media(max-width:520px){.hero{min-height:125px;padding:6px 3px}.portrait{height:82px}.hero b{font-size:11px}.hero small{font-size:7px}}
+
+.result-stats,.result-missions{margin:10px auto;padding:10px 12px;border:1px solid #65cfff66;border-radius:12px;background:#0b2b65;color:#dff7ff;font-size:11px;line-height:1.55;text-align:left;max-width:330px}.result-missions{color:#ffe7a4;font-size:10px}
