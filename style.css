@@ -50,3 +50,4 @@
  .dialog .start{margin-top:7px;padding:8px}
  .dialog .hint{margin-top:6px}
 }
+.quest-panel{margin:8px 0 7px;padding:8px 10px;border:1px solid #6dc9ff;border-radius:11px;background:linear-gradient(120deg,#0b3678,#123f76);text-align:left;color:#eaf8ff;font-size:9px}.quest-title{font:11px 'Russo One';color:#ffdf72;margin-bottom:3px}.quest-copy{font-size:9px;color:#d9ecff}.quest-track{height:6px;border-radius:9px;background:#061b43;margin:6px 0 4px;overflow:hidden}.quest-track span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#35d9ff,#ffe06d);transition:width .2s}#daily-progress{font:10px 'Russo One';color:#fff}.career-progress,.achievement-list{margin-top:5px;font-size:8px;line-height:1.35;color:#b9dcff}.achievement-list{color:#ffe28a}
