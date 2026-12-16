@@ -4,3 +4,5 @@
 /* HD anime art: keep canvas and character portraits smoothly filtered. */
 .game-frame canvas{image-rendering:auto}
 .hero-mini img,.portrait img{image-rendering:auto;object-fit:contain}
+/* Ensure menu controls remain interactive above the canvas on touch devices. */
+.screen{pointer-events:auto;touch-action:manipulation}.dialog,.dialog button{pointer-events:auto;touch-action:manipulation}.screen button{position:relative;z-index:6;pointer-events:auto;cursor:pointer}
