@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="640" viewBox="0 0 480 640">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#061747"/><stop offset=".48" stop-color="#104c9b"/><stop offset="1" stop-color="#72bce8"/></linearGradient>
+ <linearGradient id="aur" x2="0" y2="1"><stop stop-color="#35ffc5" stop-opacity="0"/><stop offset=".45" stop-color="#38ffc9" stop-opacity=".7"/><stop offset="1" stop-color="#20b5e8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#216eb7"/><stop offset="1" stop-color="#092b70"/></linearGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#9edaff"/></linearGradient>
+ <linearGradient id="building" x2="0" y2="1"><stop stop-color="#8ec8ee"/><stop offset="1" stop-color="#244f91"/></linearGradient>
+</defs>
+<rect width="480" height="640" fill="url(#sky)"/>
+<path d="M-20 185Q45 80 110 155T240 115T365 95T510 15L510 245Q430 215 365 240T235 255T105 260T-20 320Z" fill="url(#aur)" opacity=".8"/>
+<path d="M-20 130Q60 45 130 105T265 85T390 48T510 0" fill="none" stroke="#57ffd0" stroke-width="15" opacity=".22"/>
+<g fill="#e7f8ff" opacity=".9"><circle cx="34" cy="56" r="2"/><circle cx="88" cy="27" r="2"/><circle cx="170" cy="78" r="2"/><circle cx="244" cy="34" r="2"/><circle cx="320" cy="65" r="2"/><circle cx="421" cy="31" r="2"/><path d="M58 90v16m-8-8h16m-8-8 8 16m-16-16 16 16" stroke="#e7f8ff" stroke-width="2" fill="none"/><path d="M370 126v14m-7-7h14m-7-7 7 14m-14-14 14 14" stroke="#e7f8ff" stroke-width="2" fill="none"/></g>
+<!-- snowy mountain ridge -->
+<path d="M0 370L48 295 82 332 135 265 185 330 230 277 282 338 332 264 383 325 432 278 480 340V470H0Z" fill="#163e7d"/>
+<path d="M0 370L48 295 82 332 135 265 185 330 230 277 282 338 332 264 383 325 432 278 480 340" fill="none" stroke="#d8f3ff" stroke-width="9"/>
+<path d="M35 315l13-20 13 23-13-7zm83-28 17-22 17 26-17-8zm97 9 15-19 18 24-18-8zm105-8 12-24 18 29-18-9zm96 4 16-14 17 24-17-8z" fill="#fff"/>
+<!-- dark pine forest -->
+<g fill="#082b58"><path d="M0 480l28-90 29 90zM15 458l13-52 15 52zM72 470l28-96 30 96zM94 445l7-55 12 55zM380 480l29-105 31 105zM408 452l15-63 17 63zM438 490l23-93 25 93z"/></g>
+<!-- industrial buildings -->
+<g stroke="#0a2b68" stroke-width="4">
+ <path fill="#285a9a" d="M0 420h88v112H0z"/><path fill="#376fa9" d="M70 395h95v137H70z"/><path fill="#356ba7" d="M150 424h84v108h-84z"/><path fill="#7aaed1" d="M230 390h85v142h-85z"/><path fill="#b0d7ef" d="M292 355h166v177H292z"/>
+ <path fill="#477daf" d="M310 332h26v23h-26zM382 300h19v55h-19zM420 315h13v40h-13z"/>
+</g>
+<g fill="#ffdf87"><path d="M13 438h12v15H13zm30 0h12v15H43zm-30 30h12v15H13zm30 0h12v15H43zM87 417h13v16H87zm32 0h13v16h-13zm-32 31h13v16H87zm32 0h13v16h-13zm-32 31h13v16H87zm32 0h13v16h-13zM166 444h12v15h-12zm29 0h12v15h-12zm-29 30h12v15h-12zm29 0h12v15h-12zM245 411h13v16h-13zm33 0h13v16h-13zm-33 31h13v16h-13zm33 0h13v16h-13zm-33 31h13v16h-13zm33 0h13v16h-13zM312 382h15v17h-15zm35 0h15v17h-15zm35 0h15v17h-15zm35 0h15v17h-15zm-105 34h15v17h-15zm35 0h15v17h-15zm35 0h15v17h-15zm35 0h15v17h-15zm-105 34h15v17h-15zm35 0h15v17h-15zm35 0h15v17h-15zm35 0h15v17h-15z"/></g>
+<!-- water authority central building -->
+<rect x="304" y="457" width="154" height="75" fill="#d5edff" stroke="#17417b" stroke-width="4"/>
+<path d="M370 482l14-19 14 19-14 12z" fill="#087bd3"/><path d="M377 483q7 8 14 0" fill="none" stroke="#baf4ff" stroke-width="3"/>
+<path d="M319 511h124" stroke="#8abce2" stroke-width="3"/>
+<!-- river and reflections -->
+<path d="M0 520Q95 495 190 522T480 514V640H0Z" fill="url(#water)"/>
+<g stroke="#ffda91" stroke-width="3" opacity=".6"><path d="M20 540h90m-62 12h72m55-17h92m-75 13h110m40-20h85m-75 13h93M15 584h55m120-5h85m95 4h80"/></g>
+<g fill="#dff5ff" opacity=".85"><path d="M0 518q38-15 76 0t78 0t78 0t78 0t78 0t92 0v12H0z"/><path d="M0 601q30-12 60 0t60 0t60 0t60 0t60 0t60 0t60 0t60 0v9H0z"/></g>
+<!-- snowy firs foreground -->
+<g><path fill="#082c59" d="M-8 596l37-130 39 130zM7 559l22-75 23 75zM403 603l38-139 43 139zM419 558l22-79 24 79z"/><path fill="#e7f7ff" d="M4 557l25-89 27 89-27-19zM414 558l27-92 28 92-27-20z"/></g>
+<!-- festive lamps -->
+<g stroke="#f8d48a" stroke-width="3" fill="none"><path d="M0 555Q75 610 150 570T300 572T480 550"/></g><g fill="#ffe59a"><circle cx="15" cy="565" r="4"/><circle cx="42" cy="578" r="4"/><circle cx="70" cy="585" r="4"/><circle cx="100" cy="585" r="4"/><circle cx="130" cy="577" r="4"/><circle cx="355" cy="575" r="4"/><circle cx="385" cy="582" r="4"/><circle cx="415" cy="577" r="4"/><circle cx="445" cy="566" r="4"/><circle cx="470" cy="554" r="4"/></g>
+</svg>
