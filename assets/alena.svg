@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" shape-rendering="crispEdges">
+<defs><linearGradient id="hair" x2="0" y2="1"><stop stop-color="#d5aa78"/><stop offset="1" stop-color="#805033"/></linearGradient><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c5e1f3"/></linearGradient></defs>
+<!-- hair and back locks --><path fill="#55372e" d="M20 24h54v43H65v16H27V73H16V37h4z"/><path fill="url(#hair)" d="M23 25h48v37H64v18H29V68H20V39h3z"/><path fill="#edc58e" d="M20 43h6v24h-6zM66 37h6v30h-6z"/>
+<!-- face --><path fill="#f2c5a5" d="M30 29h35v8h5v20h-8v9H35v-8h-7V38h2z"/><path fill="#df9f82" d="M28 43h4v10h-4zM65 43h4v10h-4z"/><path fill="#80543b" d="M28 28h39v8H55v5H38v-5H28z"/>
+<!-- eyes and smile --><path fill="#34233a" d="M37 45h5v5h-5zM55 45h5v5h-5z"/><path fill="#fff" d="M38 45h2v2h-2zM56 45h2v2h-2z"/><path fill="#b65c70" d="M44 57h11v2h-3v2h-5v-2h-3z"/>
+<!-- dark cap --><path fill="#20283e" d="M20 28h8V18h10V13h25v7h9v11H20z"/><path fill="#45516b" d="M37 16h23v4H37z"/><path fill="#121a31" d="M20 28h53v5H20z"/>
+<!-- lab coat and black shirt --><path fill="url(#coat)" stroke="#263b68" stroke-width="2" d="M30 64h35l13 25H18z"/><path fill="#171c2d" d="M40 64h17v25H40z"/><path fill="#fff" d="M30 64l13 7-7 13-10-15zM65 64l-12 7 8 13 10-15z"/><path fill="#1774d2" d="M57 68h8v8h-8z"/><path fill="#dff8ff" d="M59 70h4v2h-4z"/>
+<!-- blue gloves and clipboard --><path fill="#126be2" d="M13 69h11v10H13zM72 69h10v10H72z"/><path fill="#18294e" d="M70 48h17v25H70z"/><path fill="#8adfff" d="M73 52h11v16H73z"/><path fill="#fff" d="M76 55h5v2h-5z"/>
+<!-- boots --><path fill="#20243b" d="M25 85h15v7H22zM57 85h15v7H54z"/><path fill="#9dc8e8" d="M23 90h16v2H23zM55 90h16v2H55z"/>
+</svg>
