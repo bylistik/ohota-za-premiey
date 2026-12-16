@@ -59,3 +59,15 @@
 
 /* The old jump button is removed; taps on the game canvas remain the jump control. */
 .jump-btn{display:none!important}
+
+
+/* Larger illustrated portraits on the character selection screen */
+.heroes{align-items:stretch;gap:8px}
+.hero{min-height:145px;padding:8px 4px 10px;border-radius:14px;background:linear-gradient(160deg,#164b91,#09275f 78%);overflow:hidden}
+.hero.selected{background:linear-gradient(160deg,#713b78,#2b245f 85%);border-color:#ff9bc9;box-shadow:0 0 0 2px #ff9bc944,0 0 20px #ff5baf55}
+.portrait{position:relative;width:100%;height:100px;border-radius:12px 12px 16px 16px;border:2px solid #c5eeff;background:radial-gradient(ellipse at 50% 25%,#e9fbff 0,#8cc8ef 52%,#3266a7 100%);box-shadow:0 4px 12px #03173599,inset 0 0 12px #ffffff55;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:contain;object-position:center bottom;transform:scale(1.12);transform-origin:center bottom;filter:drop-shadow(0 3px 3px #071a42)}
+.hero.selected .portrait{border-color:#ffe2f0;box-shadow:0 0 0 2px #ff9bc966,0 0 17px #ff72bd}
+.hero b{font-size:13px;margin-top:3px}
+.hero small{font-size:8px;line-height:1.2}
+@media(max-width:520px){.hero{min-height:125px;padding:6px 3px}.portrait{height:82px}.hero b{font-size:11px}.hero small{font-size:7px}}
