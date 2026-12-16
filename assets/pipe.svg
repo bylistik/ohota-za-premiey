@@ -10,10 +10,13 @@
 <path d="M37 33V540" stroke="#b6f2ff" stroke-width="5" opacity=".55"/><path d="M48 33V540" stroke="#e4fbff" stroke-width="2" opacity=".38"/><path d="M105 34V540" stroke="#001b4d" stroke-width="8" opacity=".55"/>
 <path d="M29 180H111M29 365H111" stroke="#052c70" stroke-width="4" opacity=".7"/>
 <path d="M70 226C54 249 49 261 49 276a21 21 0 0 0 42 0c0-15-6-27-21-50Z" fill="#c4f4ff" opacity=".88"/><path d="M55 278q15 14 30 0" fill="none" stroke="#0874d0" stroke-width="4"/>
+<!-- upper snow and flange -->
 <path d="M10 51Q16 31 34 35Q49 12 70 31Q92 12 106 35Q125 28 130 52L130 66H10Z" fill="url(#snow)" stroke="#a8dfff" stroke-width="3"/>
 <rect x="7" y="53" width="126" height="42" rx="9" fill="url(#rim)" stroke="#031a4b" stroke-width="5"/><path d="M12 60H128" stroke="#f3fdff" stroke-width="5" opacity=".8"/><path d="M13 87H127" stroke="#03275e" stroke-width="5"/>
 <g fill="#09265d" stroke="#a6e7ff" stroke-width="2"><circle cx="21" cy="75" r="5"/><circle cx="46" cy="75" r="5"/><circle cx="70" cy="75" r="5"/><circle cx="94" cy="75" r="5"/><circle cx="119" cy="75" r="5"/></g>
+<!-- center reinforcing rings -->
 <rect x="14" y="448" width="112" height="23" rx="6" fill="url(#rim)" stroke="#03225b" stroke-width="4"/><g fill="#09265d" stroke="#8edcff" stroke-width="2"><circle cx="28" cy="459" r="4"/><circle cx="55" cy="459" r="4"/><circle cx="85" cy="459" r="4"/><circle cx="112" cy="459" r="4"/></g>
+<!-- bottom flange -->
 <path d="M10 508Q22 491 39 500Q55 483 70 500Q89 483 105 500Q121 491 130 510V528H10Z" fill="url(#snow)" stroke="#9bd7fb" stroke-width="3"/>
 <rect x="7" y="514" width="126" height="36" rx="8" fill="url(#rim)" stroke="#031a4b" stroke-width="5"/><path d="M12 520H128" stroke="#effcff" stroke-width="4" opacity=".8"/>
 <g fill="#09265d" stroke="#9ce4ff" stroke-width="2"><circle cx="22" cy="534" r="4"/><circle cx="47" cy="534" r="4"/><circle cx="70" cy="534" r="4"/><circle cx="94" cy="534" r="4"/><circle cx="118" cy="534" r="4"/></g>
