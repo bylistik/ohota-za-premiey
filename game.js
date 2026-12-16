@@ -68,7 +68,7 @@ function drawPipe(p,top){
 function drawHero(){
  const p=player,sprite=characterSprites[hero];ctx.save();ctx.translate(Math.round(p.x),Math.round(p.y));ctx.rotate(p.rot*.72);
  const bob=Math.sin(frame*.45)*2;
- if(sprite&&sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.shadowColor='#69dfff';ctx.shadowBlur=10;ctx.drawImage(sprite,-42,-43+bob,84,86)}
+ if(sprite&&sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.shadowColor='#69dfff';ctx.shadowBlur=10;ctx.drawImage(sprite,-61,-45+bob,122,90)}
  else{ctx.fillStyle='#fff';ctx.fillRect(-20,-20,40,44);ctx.fillStyle=hero==='rita'?'#75432f':'#a8754d';ctx.fillRect(-22,-38,44,25);ctx.fillStyle='#f0bd9e';ctx.fillRect(-13,-20,28,25);ctx.fillStyle='#17213d';ctx.fillRect(-8,-10,4,4);ctx.fillRect(7,-10,4,4)}
  ctx.restore();
 }
