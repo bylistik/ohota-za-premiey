@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" shape-rendering="crispEdges">
+<defs><linearGradient id="hair" x2="0" y2="1"><stop stop-color="#b77b54"/><stop offset="1" stop-color="#603326"/></linearGradient><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9e6f8"/></linearGradient></defs>
+<!-- long hair silhouette --><path fill="#39243a" d="M22 18h49v12h8v36H68v17H27V72H16V39h6z"/><path fill="url(#hair)" d="M25 15h43v9h8v38H65v17H28V67H19V34h6z"/><path fill="#d39a6d" d="M23 32h6v27h-6zM67 28h6v33h-6zM28 66h7v10h-7z"/>
+<!-- face --><path fill="#f3c6a8" d="M31 25h34v8h5v23h-7v9H35v-8h-7V34h3z"/><path fill="#e9a98e" d="M29 43h4v11h-4zM65 43h4v11h-4z"/><path fill="#713e2e" d="M27 21h39v8h-8v5H43v-5H27z"/><path fill="#a96c49" d="M33 18h28v5H33z"/>
+<!-- eyes and expression --><path fill="#35213a" d="M37 43h5v6h-5zM55 43h5v6h-5z"/><path fill="#fff" d="M38 43h2v2h-2zM56 43h2v2h-2z"/><path fill="#b85d6e" d="M45 55h9v2h-2v2h-5v-2h-2z"/><path fill="#75452f" d="M36 39h7v2h-7zM54 39h7v2h-7z"/>
+<!-- sunglasses perched on head --><path fill="#151a31" d="M24 13h20v10H24zM48 13h21v10H48z"/><path fill="#74b4d2" d="M27 15h14v5H27zM51 15h15v5H51z"/><path fill="#11172b" d="M43 16h6v3h-6z"/><path fill="#d9e8f4" d="M28 14h4v2h-4zM52 14h4v2h-4z"/>
+<!-- lab coat and floral dress --><path fill="url(#coat)" stroke="#263b68" stroke-width="2" d="M30 62h34l13 27H18z"/><path fill="#f0c5ad" d="M39 64h17v24H39z"/><path fill="#fff" d="M30 62l13 8-7 12-10-14zM64 62l-12 8 8 12 10-14z"/><path fill="#e77b91" d="M43 72h4v4h-4zM54 80h4v4h-4zM33 82h4v4h-4z"/><path fill="#6c9c69" d="M40 76h3v4h-3zM58 76h3v4h-3z"/>
+<!-- badge, gloves, flask --><path fill="#1676d4" d="M55 67h8v8h-8z"/><path fill="#dff8ff" d="M57 69h4v2h-4z"/><path fill="#126be2" d="M14 69h10v9H14zM72 69h10v9H72z"/><path fill="#73e8ff" d="M75 48h7v12h-7zM73 45h11v4H73z"/><path fill="#fff" d="M76 51h2v5h-2z"/>
+<!-- boots --><path fill="#20243b" d="M25 85h15v7H22zM57 85h15v7H54z"/><path fill="#9dc8e8" d="M23 90h16v2H23zM55 90h16v2H55z"/>
+</svg>
