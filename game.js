@@ -26,7 +26,8 @@ function finish(){if(mode!=='play')return;mode='over';let record=score>best;if(r
 $('start').onclick=start;$('retry').onclick=start;$('change').onclick=()=>{mode='menu';$('result').classList.add('hidden');$('screen').classList.remove('hidden')};$('pause').onclick=pause;$('resume').onclick=pause;
 canvas.addEventListener('pointerdown',e=>{if(mode==='play'){e.preventDefault();flap()}});
 window.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(mode==='play')flap();else if(mode==='menu'||mode==='over')start();else if(mode==='paused')pause()}if(e.code==='Escape'||e.code==='KeyP')pause()});
-function pipe(){let gap=Math.max(150,178-score*.35),top=rand(108,Math.min(340,H-gap-100));const p={x:W+30,top,gap,passed:false};pipes.push(p)}\nfunction spawnPresent(){presents.push({x:W+rand(25,190),y:rand(65,H-65),taken:false})}
+function pipe(){let gap=Math.max(150,178-score*.35),top=rand(108,Math.min(340,H-gap-100));const p={x:W+30,top,gap,passed:false};pipes.push(p)}
+function spawnPresent(){presents.push({x:W+rand(25,190),y:rand(65,H-65),taken:false})}
 function burst(x,y){for(let i=0;i<18;i++)particles.push({x,y,vx:rand(-2.8,2.8),vy:rand(-3.3,1),life:rand(18,34),color:['#ffda67','#ff6f9e','#72dfff','#fff'][i%4]})}
 function background(){if(winterBackground.complete&&winterBackground.naturalWidth){const iw=winterBackground.naturalWidth,ih=winterBackground.naturalHeight,scale=Math.max(W/iw,H/ih),sw=W/scale,sh=H/scale,sx=(iw-sw)/2,sy=(ih-sh)*.47;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(winterBackground,sx,sy,sw,sh,0,0,W,H)}else{let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#061b59');g.addColorStop(1,'#a4d5ef');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  // Soft foreground snowfall; the harbor art itself stays crisp and undistorted.
