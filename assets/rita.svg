@@ -1,10 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" shape-rendering="crispEdges">
-<defs><linearGradient id="hair" x2="0" y2="1"><stop stop-color="#b77b54"/><stop offset="1" stop-color="#603326"/></linearGradient><linearGradient id="coat" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#c9e6f8"/></linearGradient></defs>
-<!-- long hair silhouette --><path fill="#39243a" d="M22 18h49v12h8v36H68v17H27V72H16V39h6z"/><path fill="url(#hair)" d="M25 15h43v9h8v38H65v17H28V67H19V34h6z"/><path fill="#d39a6d" d="M23 32h6v27h-6zM67 28h6v33h-6zM28 66h7v10h-7z"/>
-<!-- face --><path fill="#f3c6a8" d="M31 25h34v8h5v23h-7v9H35v-8h-7V34h3z"/><path fill="#e9a98e" d="M29 43h4v11h-4zM65 43h4v11h-4z"/><path fill="#713e2e" d="M27 21h39v8h-8v5H43v-5H27z"/><path fill="#a96c49" d="M33 18h28v5H33z"/>
-<!-- eyes and expression --><path fill="#35213a" d="M37 43h5v6h-5zM55 43h5v6h-5z"/><path fill="#fff" d="M38 43h2v2h-2zM56 43h2v2h-2z"/><path fill="#b85d6e" d="M45 55h9v2h-2v2h-5v-2h-2z"/><path fill="#75452f" d="M36 39h7v2h-7zM54 39h7v2h-7z"/>
-<!-- sunglasses perched on head --><path fill="#151a31" d="M24 13h20v10H24zM48 13h21v10H48z"/><path fill="#74b4d2" d="M27 15h14v5H27zM51 15h15v5H51z"/><path fill="#11172b" d="M43 16h6v3h-6z"/><path fill="#d9e8f4" d="M28 14h4v2h-4zM52 14h4v2h-4z"/>
-<!-- lab coat and floral dress --><path fill="url(#coat)" stroke="#263b68" stroke-width="2" d="M30 62h34l13 27H18z"/><path fill="#f0c5ad" d="M39 64h17v24H39z"/><path fill="#fff" d="M30 62l13 8-7 12-10-14zM64 62l-12 8 8 12 10-14z"/><path fill="#e77b91" d="M43 72h4v4h-4zM54 80h4v4h-4zM33 82h4v4h-4z"/><path fill="#6c9c69" d="M40 76h3v4h-3zM58 76h3v4h-3z"/>
-<!-- badge, gloves, flask --><path fill="#1676d4" d="M55 67h8v8h-8z"/><path fill="#dff8ff" d="M57 69h4v2h-4z"/><path fill="#126be2" d="M14 69h10v9H14zM72 69h10v9H72z"/><path fill="#73e8ff" d="M75 48h7v12h-7zM73 45h11v4H73z"/><path fill="#fff" d="M76 51h2v5h-2z"/>
-<!-- boots --><path fill="#20243b" d="M25 85h15v7H22zM57 85h15v7H54z"/><path fill="#9dc8e8" d="M23 90h16v2H23zM55 90h16v2H55z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="128" viewBox="0 0 180 128">
+<defs>
+ <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#d89b6d"/><stop offset=".55" stop-color="#995b3d"/><stop offset="1" stop-color="#563329"/></linearGradient>
+ <linearGradient id="coat" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b9d8f1"/></linearGradient>
+ <linearGradient id="skin" x2="0" y2="1"><stop stop-color="#ffe0c4"/><stop offset="1" stop-color="#dc9d83"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#79eaff"/><stop offset="1" stop-color="#0961b9"/></linearGradient>
+</defs>
+<!-- trailing hair -->
+<path d="M37 33L22 22 13 29 23 43 5 49 19 57 4 69 24 72 16 87 39 82 48 105 63 91 79 105 93 86 110 91 115 69 103 43Z" fill="#17264b" stroke="#101c3b" stroke-width="5"/>
+<path d="M39 32L23 24 17 31 31 44 12 50 31 58 13 68 35 71 25 83 46 78 54 99 68 85 81 96 94 79 109 83 108 54 94 36Z" fill="url(#hair)" stroke="#452b36" stroke-width="3"/>
+<path d="M27 48L48 57 26 65M34 75L56 73 43 91M51 34L69 48 48 45" fill="none" stroke="#e4ad7e" stroke-width="4" opacity=".8"/>
+<!-- legs and shoes flying behind -->
+<path d="M64 82L42 96 29 93 25 104 48 112 75 99Z" fill="#242a43" stroke="#101a39" stroke-width="4"/>
+<path d="M84 84L68 105 53 106 53 117 77 119 98 99Z" fill="#202840" stroke="#101a39" stroke-width="4"/>
+<path d="M25 102L43 106 38 114 19 111Z" fill="#b9e6ff" stroke="#17254c" stroke-width="3"/>
+<path d="M53 114L75 111 71 120 51 122Z" fill="#b9e6ff" stroke="#17254c" stroke-width="3"/>
+<!-- body / lab coat -->
+<path d="M63 61Q91 47 122 58L146 77 137 105 91 105 58 88Z" fill="url(#coat)" stroke="#172b55" stroke-width="5"/>
+<path d="M81 63L105 78 93 99 72 83Z" fill="#f3c7b0" stroke="#172b55" stroke-width="3"/>
+<path d="M109 60L125 69 111 88 99 76Z" fill="#fff" stroke="#172b55" stroke-width="3"/>
+<path d="M78 77L91 83 85 94 72 87Z" fill="#e87994"/>
+<path d="M75 82l5-4 4 5-5 5zM100 92l5-4 4 5-5 5z" fill="#e97891"/><path d="M72 89l5-4 2 5" fill="none" stroke="#6b9b66" stroke-width="3"/>
+<!-- forward arm holding flask -->
+<path d="M116 71L143 55 155 59 148 72 130 87Z" fill="url(#skin)" stroke="#172b55" stroke-width="4"/>
+<path d="M146 44h13v20h-13z" fill="url(#glass)" stroke="#102c60" stroke-width="3"/>
+<path d="M143 40h19v7h-19z" fill="#e8faff" stroke="#102c60" stroke-width="3"/>
+<path d="M148 53h9" stroke="#bafaff" stroke-width="3"/>
+<!-- head, face -->
+<path d="M91 22Q115 8 139 24L151 42 143 66 124 78 101 69 88 49Z" fill="#402a3a" stroke="#15213f" stroke-width="5"/>
+<path d="M99 24Q124 12 143 31L145 51 133 68 108 67 94 50Z" fill="url(#skin)" stroke="#17264b" stroke-width="3"/>
+<!-- fringe and side locks -->
+<path d="M91 38Q96 14 120 13Q143 13 149 31L134 29 124 37 112 30 101 42Z" fill="#75412f" stroke="#34243b" stroke-width="3"/>
+<path d="M99 43L91 62 100 68 108 48M137 37L149 54 140 70 132 56" fill="url(#hair)" stroke="#402a3a" stroke-width="3"/>
+<!-- eyes / expression -->
+<path d="M111 47h8v6h-8zM130 46h8v6h-8z" fill="#38223b"/><path d="M113 47h3v2h-3zM132 46h3v2h-3z" fill="#fff"/>
+<path d="M118 62q8 6 15-1" fill="none" stroke="#b54f68" stroke-width="3"/>
+<path d="M106 42h13M128 41h12" stroke="#633c36" stroke-width="3"/>
+<path d="M95 13h20v9H95zM120 12h23v10h-23z" fill="#17192d" stroke="#10162e" stroke-width="3"/><path d="M98 15h13v5H98zM124 14h15v5h-15z" fill="#7ec6e8"/><path d="M115 16h6" stroke="#10162e" stroke-width="3"/>
+<!-- sparkle and badge -->
+<path d="M65 58l3 6 6 2-6 3-3 6-2-6-6-3 6-2z" fill="#fff3a7"/>
+<path d="M102 91h9v9h-9z" fill="#147bd4" stroke="#17345e" stroke-width="2"/><path d="M104 95h5" stroke="#d9faff" stroke-width="2"/>
 </svg>
