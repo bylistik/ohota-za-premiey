@@ -7,6 +7,28 @@ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmooth
 let mode='menu',hero='rita',score=0,best=0,frame=0,player,pipes=[],presents=[],particles=[],soundOn=true,audio,nextPresentFrame=0;
 try{best=Number(localStorage.getItem('premia-best')||0)}catch(e){}$('best').innerHTML=best+' <span>♛</span>';
 const rand=(a,b)=>a+Math.random()*(b-a);
+const monkeyTaunts=[
+'Ха-ха! Банан прошёл дальше тебя! 🍌',
+'Обезьяны уже поставили это в лучшие моменты!',
+'Даже труба удивилась такому манёвру!',
+'Эй, кто-нибудь, принесите ему карту прохода!',
+'План был отличный. Жаль, что полёт — нет.',
+'Обезьяний совет постановил: ещё одну попытку!',
+'Кажется, премия сегодня спряталась получше.',
+'Мы бы подсказали, но сами смеёмся!',
+'Трубы: 1. Ты: ну… почти.',
+'Так близко к победе. И так далеко от премии!',
+'Банановая комиссия просит тебя потренироваться.',
+'Это был смелый полёт. Недолгий, но смелый!',
+'Обезьяна справа говорит: «Я бы пролетел!»',
+'Кажется, автопилот ушёл на обед.',
+'Не переживай: бананы тоже падают. Иногда.',
+'Следующий заход — и трубы точно запаникуют!',
+'Подарки собирать умеешь, а трубы облетать? 😏',
+'Аплодисменты! Особенно громко смеются сзади.'
+];
+let lastMonkeyTaunt=-1;
+function randomMonkeyTaunt(){if(monkeyTaunts.length<2)return monkeyTaunts[0];let i=Math.floor(Math.random()*monkeyTaunts.length);if(i===lastMonkeyTaunt)i=(i+1+Math.floor(Math.random()*(monkeyTaunts.length-1)))%monkeyTaunts.length;lastMonkeyTaunt=i;return monkeyTaunts[i]}
 const characterSprites={rita:new Image(),alena:new Image()};
 const winterBackground=new Image();winterBackground.src='assets/winter-background-hd.webp';
 winterBackground.onerror=()=>{winterBackground.onerror=null;winterBackground.src='assets/winter-bg.svg'};
@@ -24,7 +46,7 @@ document.addEventListener('pointerdown',unlockAudio,{passive:true});document.add
 function start(){score=0;frame=0;pipes=[];presents=[];particles=[];nextPresentFrame=Math.floor(rand(95,165));player={x:125,y:300,vy:0,rot:0,wing:0};mode='play';$('screen').classList.add('hidden');$('result').classList.add('hidden');$('paused').classList.add('hidden');$('score').textContent=0;beep(680,.13)}
 function flap(){if(mode!=='play')return;player.vy=-6.1;player.wing=1;beep(430,.055)}
 function pause(){if(mode==='play'){mode='paused';$('paused').classList.remove('hidden')}else if(mode==='paused'){mode='play';$('paused').classList.add('hidden')}}
-function finish(){if(mode!=='play')return;mode='over';let record=score>best;if(record){best=score;try{localStorage.setItem('premia-best',best)}catch(e){}}$('best').innerHTML=best+' <span>♛</span>';$('final-score').textContent='СЧЁТ: '+score;const bossRare=Math.random()<.08;const art=$('gameover-art');art.src=bossRare?'assets/boss-gameover.webp':'assets/monkeys-gameover.webp';art.alt=bossRare?'Начальник ругает за проигрыш':'Обезьяны смеются над проигрышем';$('result').classList.toggle('boss-ending',bossRare);$('gameover-emoji').textContent=bossRare?'😠':'🐒';$('result-title').textContent=bossRare?'НАЧАЛЬНИК НЕ ДОВОЛЕН!':(record?'НОВЫЙ РЕКОРД!':'ПРОРЫВ!');$('result-text').textContent=bossRare?'Наигрался? Может, поработаешь?':(record?'Даже обезьяны не ожидали такого рекорда!':'Ха-ха! Обезьяны опять тебя обошли!');$('record-note').textContent=record?'🏆 РЕКОРД ОБНОВЛЁН':'Твой рекорд: '+best;$('result').classList.remove('hidden');beep(145,.3,'sawtooth')}
+function finish(){if(mode!=='play')return;mode='over';let record=score>best;if(record){best=score;try{localStorage.setItem('premia-best',best)}catch(e){}}$('best').innerHTML=best+' <span>♛</span>';$('final-score').textContent='СЧЁТ: '+score;const bossRare=Math.random()<.08;const art=$('gameover-art');art.src=bossRare?'assets/boss-gameover.webp':'assets/monkeys-gameover.webp';art.alt=bossRare?'Начальник ругает за проигрыш':'Обезьяны смеются над проигрышем';$('result').classList.toggle('boss-ending',bossRare);$('gameover-emoji').textContent=bossRare?'😠':'🐒';$('result-title').textContent=bossRare?'НАЧАЛЬНИК НЕ ДОВОЛЕН!':(record?'НОВЫЙ РЕКОРД!':'ПРОРЫВ!');$('result-text').textContent=bossRare?'Наигрался? Может, поработаешь?':(record?'Новый рекорд?! Ладно, сегодня ты молодец… 🐒':randomMonkeyTaunt());$('record-note').textContent=record?'🏆 РЕКОРД ОБНОВЛЁН':'Твой рекорд: '+best;$('result').classList.remove('hidden');beep(145,.3,'sawtooth')}
 $('start').onclick=()=>{unlockAudio();start()};$('retry').onclick=()=>{unlockAudio();start()};$('change').onclick=()=>{mode='menu';$('result').classList.add('hidden');$('screen').classList.remove('hidden')};$('pause').onclick=pause;$('resume').onclick=pause;
 canvas.addEventListener('pointerdown',e=>{if(mode==='play'){e.preventDefault();flap()}});
 const jumpButton=$('jump');jumpButton.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();unlockAudio();flap()});jumpButton.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
