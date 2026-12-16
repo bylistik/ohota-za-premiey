@@ -3,12 +3,14 @@ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>d
 let mode='menu',hero='rita',score=0,best=0,frame=0,player,pipes=[],presents=[],particles=[],soundOn=true,audio;
 try{best=Number(localStorage.getItem('premia-best')||0)}catch(e){}$('best').innerHTML=best+' <span>♛</span>';
 const rand=(a,b)=>a+Math.random()*(b-a);
+const characterSprites={rita:new Image(),alena:new Image()};
+characterSprites.rita.src='assets/rita.svg';characterSprites.alena.src='assets/alena.svg';
 const stars=Array.from({length:95},()=>({x:rand(0,W),y:rand(0,H),r:rand(1,2.4),v:rand(.3,1.3)}));
 const skyline=Array.from({length:15},(_,i)=>({h:58+(i*31%65),w:28+(i*7%12)}));
 const peaks=Array.from({length:14},(_,i)=>({x:i*40,y:300+(i*37%70)}));
 const flakes=Array.from({length:65},()=>({x:rand(0,W),y:rand(0,H),r:rand(1,3),v:rand(.5,1.7),d:rand(-.5,.5)}));
 function beep(freq=520,duration=.07,type='sine'){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.055,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
-function selectHero(h){hero=h;document.querySelectorAll('.hero').forEach(b=>b.classList.toggle('selected',b.dataset.hero===h));$('avatar').textContent=h==='rita'?'👩🏻‍🔬':'🧑🏻‍🔬'}
+function selectHero(h){hero=h;document.querySelectorAll('.hero').forEach(b=>b.classList.toggle('selected',b.dataset.hero===h));$('avatar').innerHTML='<img src="assets/'+h+'.svg" alt="'+(h==='rita'?'Рита':'Алёна')+'">'}
 document.querySelectorAll('.hero').forEach(b=>b.addEventListener('click',()=>selectHero(b.dataset.hero)));
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫':'♪';beep(600)};
 function start(){score=0;frame=0;pipes=[];presents=[];particles=[];player={x:125,y:300,vy:0,rot:0,wing:0};mode='play';$('screen').classList.add('hidden');$('result').classList.add('hidden');$('paused').classList.add('hidden');$('score').textContent=0;beep(680,.13)}
@@ -39,51 +41,10 @@ ctx.fillStyle='#fff';stars.forEach(s=>{ctx.globalAlpha=.45+Math.sin(frame*.035+s
 }
 function drawPipe(p,top){let x=p.x,y=top?0:p.top+p.gap,h=top?p.top:H-y,w=73;if(h<=0)return;ctx.fillStyle='#07459f';ctx.fillRect(x,y,w,h);ctx.fillStyle='#126bd0';ctx.fillRect(x+9,y,13,h);ctx.fillStyle='#082b69';ctx.fillRect(x+w-13,y,13,h);ctx.fillStyle='#53b7f4';ctx.fillRect(x-9,top?h-29: y,w+18,29);ctx.fillStyle='#c4eeff';ctx.fillRect(x-9,top?h-29:y,w+18,6);ctx.strokeStyle='#06265b';ctx.lineWidth=4;ctx.strokeRect(x,y,w,h);ctx.fillStyle='#d9f6ff';ctx.font='bold 23px sans-serif';ctx.textAlign='center';ctx.fillText('◆',x+w/2,y+Math.min(h-8,58));ctx.strokeStyle='#78d9ff';ctx.lineWidth=2;for(let yy=y+40;yy<y+h-10;yy+=60){ctx.beginPath();ctx.moveTo(x+5,yy);ctx.lineTo(x+w-5,yy);ctx.stroke()}}
 function drawHero(){
- let p=player;ctx.save();ctx.translate(Math.round(p.x),Math.round(p.y));ctx.rotate(p.rot);let bob=Math.sin(frame*.45)*2,wing=Math.sin(frame*.7)*3;
- // flying coat silhouette and sleeves
- ctx.fillStyle='#fff7ed';ctx.strokeStyle='#102c65';ctx.lineWidth=3;
- ctx.beginPath();ctx.moveTo(-17,-2);ctx.lineTo(-27,10);ctx.lineTo(-24,30);ctx.lineTo(22,32);ctx.lineTo(30,8);ctx.lineTo(14,-5);ctx.closePath();ctx.fill();ctx.stroke();
- ctx.fillStyle='#d9eaff';ctx.fillRect(-12,10,7,17);ctx.fillStyle='#fff';ctx.fillRect(1,5,7,22);
- // fluttering lab-coat tails
- ctx.fillStyle='#f9ffff';ctx.beginPath();ctx.moveTo(-18,17);ctx.lineTo(-34,27+wing);ctx.lineTo(-22,30);ctx.fill();
- // legs and shoes
- ctx.fillStyle='#20243e';ctx.fillRect(-15,27,9,10);ctx.fillRect(8,27,10,10);
- ctx.fillStyle='#d9e9ff';ctx.fillRect(-18,34,14,5);ctx.fillRect(7,34,15,5);
- ctx.fillStyle='#111a37';ctx.fillRect(-19,37,17,5);ctx.fillRect(6,37,18,5);
- // hair back, long strands
- ctx.fillStyle=hero==='rita'?'#79442f':'#a8754d';
- ctx.fillRect(-20,-20,9,42);ctx.fillRect(-24,-8,7,30);ctx.fillRect(14,-17,9,37);
- ctx.fillStyle=hero==='rita'?'#a56b48':'#d0a16c';ctx.fillRect(-22,-17,5,29);ctx.fillRect(19,-12,5,26);
- // face and ears
- ctx.fillStyle='#efbd9e';ctx.fillRect(-12,-27,28,30);ctx.fillRect(-16,-20,5,12);ctx.fillRect(15,-19,5,11);
- // fringe
- ctx.fillStyle=hero==='rita'?'#71412e':'#8c5a3b';ctx.fillRect(-14,-31,30,9);ctx.fillRect(-16,-25,9,7);ctx.fillRect(7,-24,8,5);
- ctx.fillStyle=hero==='rita'?'#b47a51':'#d7ad79';ctx.fillRect(-7,-29,6,3);
- // eyes, brows and smile
- ctx.fillStyle='#352339';ctx.fillRect(-7,-17,4,5);ctx.fillRect(7,-17,4,5);
- ctx.fillStyle='#fff';ctx.fillRect(-6,-17,2,2);ctx.fillRect(8,-17,2,2);
- ctx.fillStyle='#70412f';ctx.fillRect(-8,-22,6,2);ctx.fillRect(6,-22,6,2);
- ctx.fillStyle='#b94f69';ctx.fillRect(0,-8,6,2);ctx.fillRect(2,-6,3,1);
- // signature headwear: Rita's sunglasses, Alyona's dark cap
- if(hero==='rita'){
-  ctx.fillStyle='#17172a';ctx.fillRect(-17,-38,14,7);ctx.fillRect(3,-38,15,7);
-  ctx.fillStyle='#5e8ca9';ctx.fillRect(-15,-36,10,3);ctx.fillRect(5,-36,11,3);
-  ctx.fillStyle='#17172a';ctx.fillRect(-3,-36,7,2);
-  // necklace and floral blouse detail
-  ctx.fillStyle='#e7b54e';ctx.fillRect(-3,4,9,2);
-  ctx.fillStyle='#e86b87';ctx.fillRect(-7,13,4,4);ctx.fillRect(8,19,4,4);
-  ctx.fillStyle='#70a76a';ctx.fillRect(-9,17,3,4);ctx.fillRect(11,17,3,4);
- }else{
-  ctx.fillStyle='#252b40';ctx.fillRect(-19,-34,38,7);ctx.fillRect(-13,-40,28,8);
-  ctx.fillStyle='#424a65';ctx.fillRect(-10,-38,19,3);ctx.fillRect(10,-30,14,3);
-  ctx.fillStyle='#101a32';ctx.fillRect(-9,8,20,17);
- }
- // gloved hand and little flask
- ctx.fillStyle='#146ce1';ctx.fillRect(20,4,10,9);ctx.fillRect(25,1,7,7);
- ctx.fillStyle='#69e3ff';ctx.fillRect(25,-12,7,14);ctx.fillStyle='#effaff';ctx.fillRect(23,-15,11,4);
- ctx.fillStyle='#b8f5ff';ctx.fillRect(27,-9,3,5);
- // blue water utility badge on coat
- ctx.fillStyle='#1685d0';ctx.fillRect(-2,3,7,7);ctx.fillStyle='#dff7ff';ctx.fillRect(0,5,3,2);
+ const p=player,sprite=characterSprites[hero];ctx.save();ctx.translate(Math.round(p.x),Math.round(p.y));ctx.rotate(p.rot*.72);
+ const bob=Math.sin(frame*.45)*2;
+ if(sprite&&sprite.complete&&sprite.naturalWidth){ctx.imageSmoothingEnabled=false;ctx.shadowColor='#69dfff';ctx.shadowBlur=10;ctx.drawImage(sprite,-42,-43+bob,84,86)}
+ else{ctx.fillStyle='#fff';ctx.fillRect(-20,-20,40,44);ctx.fillStyle=hero==='rita'?'#75432f':'#a8754d';ctx.fillRect(-22,-38,44,25);ctx.fillStyle='#f0bd9e';ctx.fillRect(-13,-20,28,25);ctx.fillStyle='#17213d';ctx.fillRect(-8,-10,4,4);ctx.fillRect(7,-10,4,4)}
  ctx.restore();
 }
 function draw(){background();pipes.forEach(p=>{drawPipe(p,true);drawPipe(p,false)});presents.forEach(g=>{ctx.save();ctx.translate(g.x,g.y);ctx.rotate(Math.sin(frame*.1)*.08);ctx.shadowBlur=15;ctx.shadowColor='#ffd75a';ctx.fillStyle='#e92c50';ctx.fillRect(-13,-12,26,25);ctx.fillStyle='#ffdc58';ctx.fillRect(-3,-12,6,25);ctx.fillRect(-13,-3,26,5);ctx.strokeStyle='#fff1a4';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(-5,-15,7,5,-.4,0,7);ctx.ellipse(5,-15,7,5,.4,0,7);ctx.stroke();ctx.restore()});particles.forEach(a=>{ctx.globalAlpha=a.life/34;ctx.fillStyle=a.color;ctx.fillRect(a.x,a.y,4,4)});ctx.globalAlpha=1;if(player)drawHero()}
