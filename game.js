@@ -110,6 +110,33 @@ function drawHero(){
  ctx.restore();
 }
 
+function drawShopEffect(){
+ if(!player||mode!=='play'||equipped==='default')return;
+ const t=frame,x=player.x,y=player.y;
+ ctx.save();ctx.translate(x,y);
+ if(equipped==='rose'){
+  // Floating rose petals and tiny blossoms; deliberately no enclosing aura.
+  for(let i=0;i<8;i++){const a=t*.025+i*Math.PI/4;const r=38+Math.sin(t*.07+i)*9;const px=Math.cos(a)*r,py=Math.sin(a)*r;
+   ctx.save();ctx.translate(px,py);ctx.rotate(a+t*.012);ctx.globalAlpha=.72+.22*Math.sin(t*.1+i);ctx.fillStyle=i%2?'#ff8fc8':'#ffd1e7';ctx.shadowColor='#ff5cae';ctx.shadowBlur=10;
+   ctx.beginPath();ctx.ellipse(0,0,3.2,6,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  ctx.globalAlpha=.9;ctx.fillStyle='#ffb8d8';for(let i=0;i<3;i++){const px=Math.sin(t*.035+i*2.1)*49,py=Math.cos(t*.045+i*2.1)*34;ctx.beginPath();ctx.arc(px,py,2.1,0,Math.PI*2);ctx.fill()}
+ }else if(equipped==='star'){
+  // Twinkling star motes at staggered positions around the hero.
+  for(let i=0;i<9;i++){const a=t*.018+i*2.399,r=34+(i%3)*12+Math.sin(t*.09+i)*5,px=Math.cos(a)*r,py=Math.sin(a)*r,sz=2+((Math.sin(t*.13+i)+1)*1.5);
+   ctx.save();ctx.translate(px,py);ctx.rotate(t*.025+i);ctx.globalAlpha=.45+.5*(.5+.5*Math.sin(t*.12+i));ctx.fillStyle=i%3?'#fff1a8':'#8deaff';ctx.shadowColor=i%3?'#ffd45e':'#8deaff';ctx.shadowBlur=12;
+   ctx.beginPath();ctx.moveTo(0,-sz*2.2);ctx.lineTo(sz*.55,-sz*.55);ctx.lineTo(sz*2.1,0);ctx.lineTo(sz*.55,sz*.55);ctx.lineTo(0,sz*2.2);ctx.lineTo(-sz*.55,sz*.55);ctx.lineTo(-sz*2.1,0);ctx.lineTo(-sz*.55,-sz*.55);ctx.closePath();ctx.fill();ctx.restore();
+  }
+ }else if(equipped==='frost'){
+  // Independent icy crystal shards and snow motes, never a closed outline.
+  for(let i=0;i<7;i++){const a=-t*.022+i*2.399,r=39+(i%2)*15+Math.sin(t*.06+i)*4,px=Math.cos(a)*r,py=Math.sin(a)*r;
+   ctx.save();ctx.translate(px,py);ctx.rotate(a);ctx.globalAlpha=.68+.25*Math.sin(t*.08+i);ctx.strokeStyle='#a9f4ff';ctx.fillStyle='rgba(119,224,255,.25)';ctx.lineWidth=1.5;ctx.shadowColor='#55dfff';ctx.shadowBlur=11;
+   ctx.beginPath();ctx.moveTo(0,-8);ctx.lineTo(4,0);ctx.lineTo(0,8);ctx.lineTo(-4,0);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.beginPath();ctx.moveTo(-7,0);ctx.lineTo(7,0);ctx.moveTo(0,-7);ctx.lineTo(0,7);ctx.stroke();ctx.restore();
+  }
+ }
+ ctx.restore();
+}
 function drawAbilityEffect(){
  if(!player||mode!=='play')return;
  const active=hero==='rita'?frame<ritaBonusUntil:hero==='alena'?frame<shieldUntil:frame<magnetUntil;
@@ -160,6 +187,6 @@ function draw(){background();pipes.forEach(p=>{drawPipe(p,true);drawPipe(p,false
  if(g.type==='ice'){ctx.strokeStyle='#efffff';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(-17,-10);ctx.lineTo(-13,-6);ctx.moveTo(16,0);ctx.lineTo(20,4);ctx.stroke()}
  if(g.type==='gold'){ctx.fillStyle='#fff0b2';ctx.beginPath();ctx.arc(13,-14,2,0,Math.PI*2);ctx.fill()}
  ctx.restore();
-});drawEnvelope();particles.forEach(a=>{ctx.globalAlpha=Math.min(1,a.life/34);ctx.fillStyle=a.color;ctx.fillRect(a.x,a.y,4,4)});ctx.globalAlpha=1;if(player){drawHero();drawAbilityEffect()}if(mode==='play'&&frame<powerMessageUntil){ctx.save();ctx.globalAlpha=Math.min(1,(powerMessageUntil-frame)/18);ctx.fillStyle='#06265b';ctx.strokeStyle='#8de8ff';ctx.lineWidth=2;roundedRectPath(120,68,240,34,10);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font="bold 13px Rubik, sans-serif";ctx.textAlign='center';ctx.fillText(powerMessage,240,90);ctx.restore()}if(mode==='award')drawCertificate();}
+});drawEnvelope();particles.forEach(a=>{ctx.globalAlpha=Math.min(1,a.life/34);ctx.fillStyle=a.color;ctx.fillRect(a.x,a.y,4,4)});ctx.globalAlpha=1;if(player){drawHero();drawShopEffect();drawAbilityEffect()}if(mode==='play'&&frame<powerMessageUntil){ctx.save();ctx.globalAlpha=Math.min(1,(powerMessageUntil-frame)/18);ctx.fillStyle='#06265b';ctx.strokeStyle='#8de8ff';ctx.lineWidth=2;roundedRectPath(120,68,240,34,10);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font="bold 13px Rubik, sans-serif";ctx.textAlign='center';ctx.fillText(powerMessage,240,90);ctx.restore()}if(mode==='award')drawCertificate();}
 function update(){if(mode==='award'){certificateFrames--;if(certificateFrames<=0){mode='play';refreshAbility()}}else if(mode==='play'){frame++;if(combo>0&&frame>comboUntil)combo=0;refreshAbility();if(score>100&&frame>=nextEnvelopeCheck&&!envelope){if(Math.random()<.38){envelope={x:W+40,y:rand(130,H-130)};showPower('ПОЧТОВАЯ ПРЕМИЯ! ЛОВИ КОНВЕРТ!')}nextEnvelopeCheck=frame+Math.floor(rand(420,720))}if(envelope){envelope.x-=2.2;if(Math.abs(envelope.x-player.x)<39&&Math.abs(envelope.y-player.y)<43)catchEnvelope();else if(envelope.x<-40)envelope=null}if(frame%currentPipeInterval()===1)pipe();if(frame>=nextPresentFrame){spawnPresent();const sampleMin=currentRunMode==='career'?Math.max(105,135-activeLevel*5):135,sampleMax=currentRunMode==='career'?Math.max(175,285-activeLevel*12):285;nextPresentFrame=frame+Math.floor(rand(sampleMin,sampleMax));}player.vy+=.31;player.y+=player.vy;player.rot=Math.min(.85,Math.max(-.55,player.vy*.08));pipes.forEach(p=>{p.x-=frame<slowUntil?1.35:currentPipeSpeed();if(!p.passed&&p.x+73<player.x){p.passed=true;runStats.pipes++;if(currentRunMode==='career')levelProgress.pipes++;score+=hero==='rita'&&frame<ritaBonusUntil?2:1;career.pipes++;daily.pipes++;if(daily.pipes>=dailyGoal)daily.done=true;saveProgress();refreshProgress();$('score').textContent=score;refreshCareerHud();checkCareerLevel();beep(720,.045)}if(frame>=invulnerableUntil&&player.x+17>p.x&&player.x-17<p.x+73&&(player.y-18<p.top||player.y+22>p.top+p.gap)){finish()}});pipes=pipes.filter(p=>p.x>-100);presents=presents.filter(g=>g.x>-40&&!g.taken);presents.forEach(g=>{if(hero==='dasha'&&frame<magnetUntil){g.x+=(player.x-g.x)*.055;g.y+=(player.y-g.y)*.055}else g.x-=frame<slowUntil?1.35:currentPipeSpeed();if(!g.taken&&Math.abs(g.x-player.x)<38&&Math.abs(g.y-player.y)<43){g.taken=true;runStats.samples++;runStats[g.type]++;if(currentRunMode==='career'){levelProgress.samples++;if(g.type==='gold')levelProgress.gold++;}runStats.coins+=g.type==='gold'?3:g.type==='ice'?2:1;combo=frame<=comboUntil?combo+1:1;comboUntil=frame+180;runStats.maxCombo=Math.max(runStats.maxCombo,combo);career.gifts++;daily.gifts++;wallet+=g.type==='gold'?3:g.type==='ice'?2:1;saveShop();refreshShop();saveProgress();refreshProgress();const basePoints=g.type==='gold'?5:2,bonus=combo>=3?Math.min(6,combo-2):0,points=basePoints+bonus;score+=points;if(g.type==='ice'){slowUntil=frame+180;showPower('🧊 ЛЕДЯНАЯ ПРОБА · ЗАМЕДЛЕНИЕ!')}else if(g.type==='gold')showPower('✨ ЗОЛОТАЯ ПРОБА! +'+points);else if(combo>=3)showPower('КОМБО x'+combo+' · +'+points+' ОЧКОВ!');$('score').textContent=score;burst(g.x,g.y);refreshCareerHud();checkCareerLevel();beep(g.type==='gold'?1240:g.type==='ice'?760:960,.12,g.type==='gold'?'triangle':'sine')}});presents=presents.filter(g=>g.x>-40&&!g.taken);if(player.y<0||player.y>H-25)finish()}particles.forEach(a=>{a.x+=a.vx;a.y+=a.vy;a.vy+=.08;a.life--});particles=particles.filter(a=>a.life>0)}
 function loop(){update();draw();requestAnimationFrame(loop)}refreshCareerMenu();selectHero('rita');loop();})();
