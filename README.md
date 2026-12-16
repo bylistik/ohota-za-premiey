@@ -1,11 +1,11 @@
-# Охота за премией — HD-вариант
+# Охота за премией — HD-ready build
 
-Обновлённая версия игры с плавной отрисовкой, улучшенной анимацией снега, сглаживанием масштабируемой графики и обновлённым интерфейсом.
+The game now renders at the device pixel ratio (up to 3×) while keeping its gameplay coordinates stable. It can load optional high-resolution WebP artwork:
 
-## Запуск
-Откройте `index.html` локально или используйте GitHub Pages.
+- `assets/rita-hd.webp`
+- `assets/alena-hd.webp`
+- `assets/winter-background-hd.webp`
 
-## Ресурсы
-Персонажи, фон и препятствия загружаются из `assets/` в формате SVG — они масштабируются без пикселизации.
+If those HD files are not present, the live repository safely falls back to the existing SVG artwork. The complete HD asset pack is supplied separately as `ohota-za-premiey-HD-final.zip`; upload the contents of its `assets/` directory to enable the full HD artwork on Pages.
 
-Управление: пробел, стрелка вверх, клик или касание экрана.
+Controls: Space / Up Arrow / click / touch.

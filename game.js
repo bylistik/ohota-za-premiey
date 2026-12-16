@@ -1,15 +1,22 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),$=id=>document.getElementById(id),W=480,H=640;
+// Render at native device pixel density while keeping the game physics in 480×640 logical units.
+const DPR=Math.min(3,Math.max(1,window.devicePixelRatio||1));
+canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);
+ctx.setTransform(DPR,0,0,DPR,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
 let mode='menu',hero='rita',score=0,best=0,frame=0,player,pipes=[],presents=[],particles=[],soundOn=true,audio;
 try{best=Number(localStorage.getItem('premia-best')||0)}catch(e){}$('best').innerHTML=best+' <span>♛</span>';
 const rand=(a,b)=>a+Math.random()*(b-a);
 const characterSprites={rita:new Image(),alena:new Image()};
-const winterBackground=new Image();winterBackground.src='assets/winter-bg.svg';
+const winterBackground=new Image();winterBackground.src='assets/winter-background-hd.webp';
+winterBackground.onerror=()=>{winterBackground.onerror=null;winterBackground.src='assets/winter-bg.svg'};
 const pipeSprite=new Image();pipeSprite.src='assets/pipe.svg';
-characterSprites.rita.src='assets/rita.svg';characterSprites.alena.src='assets/alena.svg';
+characterSprites.rita.src='assets/rita-hd.webp';characterSprites.alena.src='assets/alena-hd.webp';
+characterSprites.rita.onerror=()=>{characterSprites.rita.onerror=null;characterSprites.rita.src='assets/rita.svg'};
+characterSprites.alena.onerror=()=>{characterSprites.alena.onerror=null;characterSprites.alena.src='assets/alena.svg'};
 const flakes=Array.from({length:75},()=>({x:rand(0,W),y:rand(0,H),r:rand(.7,2.1),v:rand(.45,1.35),d:rand(-.35,.35)}));
 function beep(freq=520,duration=.07,type='sine'){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.05,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
-function selectHero(h){hero=h;document.querySelectorAll('.hero').forEach(b=>b.classList.toggle('selected',b.dataset.hero===h));$('avatar').innerHTML='<img src="assets/'+h+'.svg" alt="'+(h==='rita'?'Рита':'Алёна')+'">'}
+function selectHero(h){hero=h;document.querySelectorAll('.hero').forEach(b=>b.classList.toggle('selected',b.dataset.hero===h));$('avatar').innerHTML='<img src="assets/'+h+'-hd.webp" onerror="this.onerror=null;this.src=\'assets/'+h+'.svg\'" alt="'+(h==='rita'?'Рита':'Алёна')+'">'}
 document.querySelectorAll('.hero').forEach(b=>b.addEventListener('click',()=>selectHero(b.dataset.hero)));
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫':'♪';beep(600)};
 function start(){score=0;frame=0;pipes=[];presents=[];particles=[];player={x:125,y:300,vy:0,rot:0,wing:0};mode='play';$('screen').classList.add('hidden');$('result').classList.add('hidden');$('paused').classList.add('hidden');$('score').textContent=0;beep(680,.13)}
@@ -22,6 +29,7 @@ window.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e
 function pipe(){let gap=Math.max(150,178-score*.35),top=rand(108,Math.min(340,H-gap-100));const p={x:W+30,top,gap,passed:false};pipes.push(p);presents.push({x:p.x+36,y:top+gap/2,taken:false,pipe:p})}
 function burst(x,y){for(let i=0;i<18;i++)particles.push({x,y,vx:rand(-2.8,2.8),vy:rand(-3.3,1),life:rand(18,34),color:['#ffda67','#ff6f9e','#72dfff','#fff'][i%4]})}
 function background(){if(winterBackground.complete&&winterBackground.naturalWidth){const iw=winterBackground.naturalWidth,ih=winterBackground.naturalHeight,scale=Math.max(W/iw,H/ih),sw=W/scale,sh=H/scale,sx=(iw-sw)/2,sy=(ih-sh)*.47;ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(winterBackground,sx,sy,sw,sh,0,0,W,H)}else{let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#061b59');g.addColorStop(1,'#a4d5ef');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+ // Soft foreground snowfall; the harbor art itself stays crisp and undistorted.
  flakes.forEach(f=>{ctx.fillStyle='#f3fbff';ctx.globalAlpha=.48;ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.x+=f.d;f.y+=f.v;if(f.y>H+4){f.y=-4;f.x=rand(0,W)}});ctx.globalAlpha=1}
 function drawPipe(p,top){const x=p.x-13,w=100;if(pipeSprite.complete&&pipeSprite.naturalWidth){ctx.save();ctx.imageSmoothingEnabled=true;if(top){ctx.translate(0,p.top);ctx.scale(1,-1);ctx.drawImage(pipeSprite,x,0,w,Math.max(1,p.top))}else{const y=p.top+p.gap;ctx.drawImage(pipeSprite,x,y,w,Math.max(1,H-y))}ctx.restore();return}
  const y=top?0:p.top+p.gap,h=top?p.top:H-y;ctx.fillStyle='#0870d1';ctx.fillRect(x+12,y+25,w-24,h-25);ctx.fillStyle='#d9f5ff';ctx.fillRect(x+5,top?y+h-32:y,w-10,7);ctx.fillStyle='#0a3475';ctx.fillRect(x+5,top?y+h-26:y+7,w-10,25)}
