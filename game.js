@@ -10,12 +10,12 @@ const dayKey=new Date().toISOString().slice(0,10),dailyGoal=10;let daily={date:d
 try{const d=JSON.parse(localStorage.getItem('premia-daily')||'null');if(d&&d.date===dayKey)daily=d;career=JSON.parse(localStorage.getItem('premia-career')||'null')||career}catch(e){}
 function saveProgress(){try{localStorage.setItem('premia-daily',JSON.stringify(daily));localStorage.setItem('premia-career',JSON.stringify(career))}catch(e){}}
 const careerLevels=[
-{name:'Первый анализ',place:'Учебная лаборатория',pipes:5,samples:3,brief:'Освой полёт и собери первые образцы.',theme:0},
-{name:'Чистая вода',place:'Станция фильтрации',pipes:8,samples:5,brief:'Проверь больше проб и пройди дистанцию.',theme:1},
-{name:'Ледяной контроль',place:'Северный резервуар',pipes:10,samples:6,gold:1,brief:'Найди золотую пробу среди обычных.',theme:2},
-{name:'Смена на заводе',place:'Водоочистный комплекс',pipes:12,samples:8,brief:'Справься с длинной сменой.',theme:3},
-{name:'Золотой стандарт',place:'Контроль качества',pipes:15,samples:9,gold:2,brief:'Собери редкие образцы и не сбавляй темп.',theme:4},
-{name:'Операция «Премия»',place:'Главная лаборатория',pipes:18,samples:12,gold:2,brief:'Финальное испытание команды!',theme:5}
+{name:'Первый анализ',place:'Учебная лаборатория',pipes:12,samples:6,brief:'Пройди первую длинную дистанцию и собери все контрольные образцы.',theme:0},
+{name:'Чистая вода',place:'Станция фильтрации',pipes:20,samples:10,gold:1,brief:'Увеличенная дистанция и первая обязательная золотая проба.',theme:1},
+{name:'Ледяной контроль',place:'Северный резервуар',pipes:30,samples:15,gold:2,brief:'Держи точную траекторию и найди две золотые пробы.',theme:2},
+{name:'Смена на заводе',place:'Водоочистный комплекс',pipes:42,samples:21,gold:2,brief:'Долгая смена: больше препятствий, образцов и две редкие находки.',theme:3},
+{name:'Золотой стандарт',place:'Контроль качества',pipes:56,samples:28,gold:3,brief:'Серьёзное испытание на выносливость и три золотые пробы.',theme:4},
+{name:'Операция «Премия»',place:'Главная лаборатория',pipes:72,samples:36,gold:4,brief:'Финальный марафон: максимальная дистанция и четыре золотые пробы.',theme:5}
 ];
 let careerSave={unlocked:0,completed:[]};
 try{const savedCareer=JSON.parse(localStorage.getItem('premia-career-levels')||'null');if(savedCareer){careerSave.unlocked=Math.max(0,Math.min(careerLevels.length-1,Number(savedCareer.unlocked)||0));careerSave.completed=Array.isArray(savedCareer.completed)?savedCareer.completed:[]}}catch(e){}
@@ -82,9 +82,9 @@ $('start').onclick=()=>{unlockAudio();start('free')};$('open-career').onclick=()
 canvas.addEventListener('pointerdown',e=>{if(mode==='play'){e.preventDefault();flap()}});
 // Dedicated jump button removed; taps on the canvas trigger flap().
 window.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();if(mode==='play')flap();else if(mode==='menu'||mode==='over')start();else if(mode==='paused')pause()}if(e.code==='Escape'||e.code==='KeyP')pause()});
-function currentPipeSpeed(){return currentRunMode==='career'?2.75+activeLevel*.13:2.75}
-function currentPipeGap(){return currentRunMode==='career'?Math.max(145,178-activeLevel*5-score*.22):Math.max(150,178-score*.35)}
-function currentPipeInterval(){return currentRunMode==='career'?Math.max(94,116-activeLevel*4):116}
+function currentPipeSpeed(){return currentRunMode==='career'?2.9+activeLevel*.22:2.75}
+function currentPipeGap(){return currentRunMode==='career'?Math.max(138,174-activeLevel*6-score*.20):Math.max(150,178-score*.35)}
+function currentPipeInterval(){return currentRunMode==='career'?Math.max(88,112-activeLevel*4):116}
 function pipe(){let gap=currentPipeGap(),top=rand(108,Math.min(340,H-gap-100));const p={x:W+30,top,gap,passed:false,variant:Math.floor(Math.random()*3)};pipes.push(p)}
 function spawnPresent(){const x=player.x+rand(175,235);let y=player.y+rand(-48,48);y=Math.max(95,Math.min(H-105,y));const nearby=pipes.find(p=>x>=p.x-55&&x<=p.x+85);if(nearby){const gapTop=nearby.top+nearby.gap*.28,gapBottom=nearby.top+nearby.gap*.72;y=Math.max(gapTop,Math.min(gapBottom,y));}const roll=Math.random(),type=roll<.13?'gold':roll<.16?'ice':'normal';presents.push({x,y,taken:false,type})}
 function burst(x,y){for(let i=0;i<18;i++)particles.push({x,y,vx:rand(-2.8,2.8),vy:rand(-3.3,1),life:rand(18,34),color:['#ffda67','#ff6f9e','#72dfff','#fff'][i%4]})}
