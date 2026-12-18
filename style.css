@@ -190,3 +190,6 @@ button:focus-visible{outline:3px solid #fff1a8;outline-offset:3px}
 
 .career-hud #career-hud-location{color:#b6edff;border-color:#ffe08b66}
 .career-level-copy small{white-space:normal}
+
+/* Lock page movement only during active gameplay; menus remain normally scrollable. */
+html{overscroll-behavior-y:none}body.game-active{overflow:hidden;overscroll-behavior:none;touch-action:none;position:relative}body.game-active .shell,body.game-active .game-frame,body.game-active .game-frame canvas{touch-action:none;-webkit-user-select:none;user-select:none}
