@@ -193,3 +193,7 @@ button:focus-visible{outline:3px solid #fff1a8;outline-offset:3px}
 
 /* Lock page movement only during active gameplay; menus remain normally scrollable. */
 html{overscroll-behavior-y:none}body.game-active{overflow:hidden;overscroll-behavior:none;touch-action:none;position:relative}body.game-active .shell,body.game-active .game-frame,body.game-active .game-frame canvas{touch-action:none;-webkit-user-select:none;user-select:none}
+
+/* Give the opening menu a little extra vertical room without changing gameplay proportions. */
+.game-frame:has(>#screen:not(.hidden)){aspect-ratio:3/4.2}
+@media(max-width:520px){.game-frame:has(>#screen:not(.hidden)){aspect-ratio:3/4.25}}
